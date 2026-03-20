@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS mini_todo DEFAULT CHARACTER SET utf8mb4;
+USE mini_todo;
+
+CREATE TABLE IF NOT EXISTS todo (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    completed TINYINT(1) NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO todo (title, completed) VALUES ('Finish backend v1', 0);
+INSERT INTO todo (title, completed) VALUES ('Connect frontend later', 1);
